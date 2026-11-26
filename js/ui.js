@@ -370,6 +370,9 @@ const App = {
     },
 
     async init() {
+        // Safari iOS ignore user-scalable=no et touch-action pour le pincement : on bloque son geste natif
+        // (la carte Leaflet zoome par ses propres événements tactiles, pas touchée)
+        document.addEventListener('gesturestart', e => e.preventDefault());
         try {
             // Charger les points personnalisés avant tout
             CustomPoints.init();

@@ -533,7 +533,7 @@ by a translucent source colour: the page is grey (`#eceef1`, a step darker so wh
 | `.rows` > `.rows-head` + `.card` | Hourly rows: fixed columns (`--col-*`), one background per row, 0.4rem apart; two columns from 768 px (`--n`) |
 | `.sheet-root` > `.sheet` | Point sheet (bottom sheet) |
 | `.skeleton-loader` | Loading skeleton (`partials/skeleton.html`): the page's own classes with `.skeleton` blocks, pulse animation |
-| `.swipe-peek` | A neighbour point (`App.neighborPanel`), laid over `main` and translated beside it (±100 %). Under 768 px `main` is `position: relative`, `overflow: clip` (the off-screen panels neither widen nor lengthen the page) and `touch-action: pan-y pinch-zoom` (vertical scroll and zoom stay with the browser, horizontal drags reach the page) |
+| `.swipe-peek` | A neighbour point (`App.neighborPanel`), laid over `main` and translated beside it (±100 %). Under 768 px `main` is `position: relative`, `overflow: clip` (the off-screen panels neither widen nor lengthen the page) and `touch-action: pan-y` (vertical scroll stays with the browser, horizontal drags reach the page). No pinch or double-tap zoom anywhere: `html` has `touch-action: pan-x pan-y`, the viewport `user-scalable=no`, and `App.init` cancels iOS `gesturestart` (Leaflet's map zooms through its own touch handling) |
 | `.swipe-label` | The point arriving during a swipe (`App.initSwipe`): fixed, `top` set in JS at the finger, positioned with `translate` (not `transform`, so the `.is-pop` scale stays centred), `--text` background / `--bg` text |
 | `.point-steps` > `.point-dot` / `.point-step` | The title's dot among the points of its swipe group (4 px muted steps, hidden from 768 px) |
 

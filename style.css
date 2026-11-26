@@ -143,6 +143,7 @@ html {
     scrollbar-gutter: stable;
     background: var(--bg);
     -webkit-tap-highlight-color: transparent; /* Remplacé par l'état :active ci-dessous */
+    touch-action: pan-x pan-y; /* pas de zoom aux doigts ni au double appui : une app, pas une page (la carte Leaflet zoome en JS) */
 }
 
 body {
@@ -792,15 +793,14 @@ main {
     margin: auto;
 }
 
-/* Balayage d'un point à l'autre (mobile, App.initSwipe) : le défilement vertical et le zoom restent
-   au navigateur, le glissement horizontal revient à la page. Les voisins, posés à côté, n'élargissent
-   ni n'allongent la page */
+/* Balayage d'un point à l'autre (mobile, App.initSwipe) : le défilement vertical reste au navigateur,
+   le glissement horizontal revient à la page. Les voisins, posés à côté, n'élargissent ni n'allongent
+   la page */
 @media (max-width: 767px) {
     main {
         position: relative;
         overflow: clip;
-        touch-action: pan-y; /* navigateurs sans pinch-zoom ci-dessous */
-        touch-action: pan-y pinch-zoom;
+        touch-action: pan-y;
     }
 }
 
