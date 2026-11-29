@@ -756,8 +756,7 @@ body {
 .day-indicator.is-rain .ph,
 .week-cell.is-rain .ph,
 .week-legend .is-rain .ph { color: var(--rain-ico); }
-.day-indicator.is-dry .ph,
-.week-cell.is-dry .ph { color: var(--dry-ico); }
+.day-indicator.is-dry .ph { color: var(--dry-ico); }
 
 /* Modèles qui se contredisent ce jour-là : la fourchette en ambre, comme l'alerte du verdict */
 .day-indicator.is-unsure {
