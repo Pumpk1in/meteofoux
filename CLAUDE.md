@@ -4,6 +4,7 @@
 - Type : PWA
 - Tests : oui (docker compose exec -T meteofoux php tests/weather-test.php)
 - Déploiement de test : aucun
+- Packs : Interface, Animation
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
