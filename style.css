@@ -74,7 +74,7 @@
     --snow-ico: #60a5fa;
     --rain-ico: #3b82f6;
     --dry-ico: #fbbf24;
-    --week-stripe: rgb(0 0 0 / 0.2);  /* Résumé : un jour sur deux, pour suivre une colonne */
+    --week-stripe: rgb(0 0 0 / 0.2);  /* Résumé : le week-end, plus foncé */
 }
 
 /* Thème clair. Fond de page un cran plus foncé que les cartes blanches : elles ressortent */
@@ -751,9 +751,11 @@ body {
 }
 
 .day-indicator.is-snow .ph,
-.week-cell.is-snow .ph { color: var(--snow-ico); }
+.week-cell.is-snow .ph,
+.week-legend .is-snow .ph { color: var(--snow-ico); }
 .day-indicator.is-rain .ph,
-.week-cell.is-rain .ph { color: var(--rain-ico); }
+.week-cell.is-rain .ph,
+.week-legend .is-rain .ph { color: var(--rain-ico); }
 .day-indicator.is-dry .ph,
 .week-cell.is-dry .ph { color: var(--dry-ico); }
 
@@ -907,10 +909,50 @@ main.tab-enter-l > :not(.swipe-peek) { animation: tab-in-l 0.25s cubic-bezier(0.
     gap: var(--space-1-5);
 }
 
-.week-intro {
+/* Légende : les mêmes marques que les cases (icône, gris du jour sec, ambre du désaccord) */
+.week-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
     margin: 0;
     font-size: var(--text-small);
     color: var(--muted);
+}
+
+.week-legend > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.week-legend .ph {
+    width: 13px;
+    height: 13px;
+    fill: currentColor;
+}
+
+.week-legend b {
+    font-variant-numeric: tabular-nums;
+}
+
+.week-legend .is-dry {
+    font-weight: 400;
+}
+
+.week-legend .is-unsure {
+    font-weight: 700;
+    color: var(--warn);
+}
+
+.week-legend-tap {
+    flex-basis: 100%;
+}
+
+/* Un groupe = son en-tête des jours + ses lignes : l'en-tête ne colle que le long de son groupe */
+.week-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1-5);
 }
 
 .week-head,
@@ -922,9 +964,16 @@ main.tab-enter-l > :not(.swipe-peek) { animation: tab-in-l 0.25s cubic-bezier(0.
     align-items: center;
 }
 
+/* Les jours restent sous la barre du haut quand on descend les lignes du groupe */
 .week-head {
+    position: sticky;
+    top: calc(var(--top-bar-height) + var(--safe-top));
+    z-index: 1;
     padding: var(--space-3) 6px 0;
     color: var(--muted);
+    background: color-mix(in srgb, var(--bg) 94%, transparent);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
 }
 
 .week-head h2 {
@@ -948,6 +997,15 @@ main.tab-enter-l > :not(.swipe-peek) { animation: tab-in-l 0.25s cubic-bezier(0.
 .week-head b {
     font-weight: 600;
     color: var(--text-soft);
+}
+
+/* Aujourd'hui : plus marqué et souligné (sans couleur d'accent, qui dirait « jour choisi ») */
+.week-head .is-today b {
+    font-weight: 700;
+    color: var(--text);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
 }
 
 .week-point {
@@ -1023,6 +1081,18 @@ main.tab-enter-l > :not(.swipe-peek) { animation: tab-in-l 0.25s cubic-bezier(0.
     color: var(--muted);
 }
 
+/* Jour sec : juste la température, en gris. La neige et la pluie sont ce qu'on cherche des yeux
+   (la case garde sa hauteur : les lignes restent alignées) */
+.week-cell.is-dry .ph,
+.week-cell.is-dry small {
+    display: none;
+}
+
+.week-cell.is-dry b {
+    font-weight: 400;
+    color: var(--muted);
+}
+
 /* Modèles qui se contredisent : la quantité en ambre, comme dans la barre des jours, et un léger
    liseré ambre autour de la case */
 .week-cell.is-unsure {
@@ -1033,10 +1103,10 @@ main.tab-enter-l > :not(.swipe-peek) { animation: tab-in-l 0.25s cubic-bezier(0.
     color: var(--warn);
 }
 
-/* Un jour sur deux (MA, JE, SA… : le 2e, 4e, 6e) légèrement plus foncé, de l'en-tête à la
-   dernière ligne, pour descendre une colonne à l'œil. Le premier enfant est le titre / le nom */
-.week-head span:nth-child(odd),
-.week-cell:nth-child(odd) {
+/* Le week-end (samedi, dimanche) légèrement plus foncé, de l'en-tête à la dernière ligne : il se
+   repère, et une colonne se descend à l'œil */
+.week-head .is-weekend,
+.week-cell.is-weekend {
     background: var(--week-stripe);
 }
 

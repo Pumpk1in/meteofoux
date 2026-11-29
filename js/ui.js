@@ -2141,12 +2141,14 @@ const Components = {
     // Résumé : la semaine de tous les points d'un coup d'œil, sans clic. Une ligne par point (le
     // domaine, puis « Mes points »), une case par jour : le verdict des 3 modèles, comme la barre des
     // jours (neige en cm, pluie en mm, sinon la max), le chiffre en ambre si les modèles se
-    // contredisent. Toucher une case ouvre ce point à ce jour, dans son onglet
+    // contredisent. Toucher une case ouvre ce point à ce jour, dans son onglet. Les jours secs sont
+    // discrets (CSS), le week-end est teinté et « AUJ. » souligné, l'en-tête des jours colle en haut
     Resume() {
         const data = DataService.state.data;
         const days = App.state.days;
+        const weekend = d => [0, 6].includes(Utils.getDayOfWeek(d)) ? ' is-weekend' : '';
         const head = title => `<div class="week-head"><h2>${title}</h2>${days.map((d, i) =>
-            `<span aria-hidden="true"><b>${i === 0 ? 'AUJ.' : CONFIG.dayLabels[Utils.getDayOfWeek(d)]}</b>${Number(d.slice(8))}</span>`).join('')}</div>`;
+            `<span class="${i === 0 ? 'is-today' : ''}${weekend(d)}" aria-hidden="true"><b>${i === 0 ? 'AUJ.' : CONFIG.dayLabels[Utils.getDayOfWeek(d)]}</b>${Number(d.slice(8))}</span>`).join('')}</div>`;
 
         const row = point => {
             const pd = data[point.key];
@@ -2157,8 +2159,8 @@ const Components = {
                 const verdict = DataNormalizer.dayVerdict(pd, day).verdict;
                 const ind = App.dayIndicator(verdict);
                 const label = `${Utils.escapeHtml(point.name)}, ${Utils.formatDateLabel(day)}`;
-                if (!ind) return `<span class="week-cell is-empty" role="img" aria-label="${label} : pas de prévision">—</span>`;
-                return `<button class="week-cell is-${ind.mode}${ind.unsure ? ' is-unsure' : ''}" data-day="${day}" aria-label="${label}${ind.spoken}"
+                if (!ind) return `<span class="week-cell is-empty${weekend(day)}" role="img" aria-label="${label} : pas de prévision">—</span>`;
+                return `<button class="week-cell is-${ind.mode}${ind.unsure ? ' is-unsure' : ''}${weekend(day)}" data-day="${day}" aria-label="${label}${ind.spoken}"
                     onclick="App.openFromResume('${point.key}', '${day}')">${this.modeIcon(ind.mode)}<b>${ind.short}</b><small>${ind.unit}</small></button>`;
             }).join('');
             return `<div class="week-point" data-key="${point.key}">${name}${cells}</div>`;
@@ -2166,10 +2168,18 @@ const Components = {
 
         const customs = CONFIG.points.filter(p => p.custom);
         const domain = CONFIG.domain.map(key => CONFIG.points.find(p => p.key === key));
+        // Un groupe par en-tête : celui du domaine cesse de coller où finit son groupe
+        const group = (title, points) => `<div class="week-group">${head(title)}${points.map(row).join('')}</div>`;
         return `<section class="week">
-            <p class="week-intro">La semaine selon les 3 modèles : neige en cm, pluie en mm, sinon la température max. Touchez un jour pour l’ouvrir.</p>
-            ${head('La Foux d’Allos')}${domain.map(row).join('')}
-            ${customs.length ? head('Mes points') + customs.map(row).join('') : ''}</section>`;
+            <p class="week-legend">
+                <span class="is-snow">${this.modeIcon('snow')} cm de neige</span>
+                <span class="is-rain">${this.modeIcon('rain')} mm de pluie</span>
+                <span><b class="is-dry">5°</b> max, jour sec</span>
+                <span><b class="is-unsure">4–8</b> modèles en désaccord</span>
+                <span class="week-legend-tap">Touchez une case pour ouvrir le jour.</span>
+            </p>
+            ${group('La Foux d’Allos', domain)}
+            ${customs.length ? group('Mes points', customs) : ''}</section>`;
     },
 
     // Onglet « Mes points » sans point perso : il invite à en ajouter un
