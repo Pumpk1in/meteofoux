@@ -2,6 +2,9 @@
 // Cache-busting automatique : l'URL des assets change dès que le fichier change.
 // Aucun numéro de version à maintenir à la main (ni ici, ni dans sw.js).
 $v = fn($f) => '?v=' . filemtime(__DIR__ . '/' . $f);
+// Numéro de version affiché en pied de page : date (heure de Paris) de la dernière modification du code
+$version = max(array_map(fn($f) => filemtime(__DIR__ . '/' . $f), ['index.php', 'style.css', 'js/core.js', 'js/ui.js', 'lib/weather.php', 'meteo-proxy.php']));
+$version = (new DateTime('@' . $version))->setTimezone(new DateTimeZone('Europe/Paris'))->format('Y.m.d-Hi');
 ?>
 <!DOCTYPE html>
 <html lang="fr" data-theme="dark">
@@ -109,6 +112,7 @@ $v = fn($f) => '?v=' . filemtime(__DIR__ . '/' . $f);
         <p><strong>Limite du gel</strong> (isotherme 0 °C : l'altitude au-dessus de laquelle il gèle) : corrigée automatiquement via MeteoSwiss lorsqu'une inversion thermique est détectée (température négative mais isotherme au-dessus de l'altitude).</p>
         <p><strong>Points de mesure</strong> : Station (1794 m), Marin-Pascal (2291 m), Vescal (2419 m), Observatoire (2590 m) — coordonnées GPS spécifiques à La Foux d'Allos. Vous pouvez ajouter vos propres points depuis l'onglet « Mes points ».</p>
     </details>
+    <div style="margin-top: var(--space-2)">Version <?= $version ?></div>
 </footer>
 
 <!-- Scripts JS séparés -->
